@@ -1,4 +1,4 @@
-SYSTEM 4.21 — PROFILE TEXT ARTIFACT CLEANUP
+SYSTEM 4.22 — PROFILE TEXT ARTIFACT CLEANUP
 
 This update is based on SYSTEM 4.20 and preserves the exact 852x1846 reference composition, live text overlays, transparent navigation hit targets, existing panels, and localStorage key systemData.
 
