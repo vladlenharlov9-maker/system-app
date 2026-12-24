@@ -1,6 +1,7 @@
-SYSTEM 4.19 — EXACT REFERENCE HOME SCREEN
+SYSTEM 4.21 — PROFILE TEXT ARTIFACT CLEANUP
 
-The home screen uses the supplied 852×1846 reference image as its responsive visual surface.
-Transparent hit areas preserve navigation to the existing app panels. Live profile, XP and stat values are overlaid from the existing systemData state.
+This update is based on SYSTEM 4.20 and preserves the exact 852x1846 reference composition, live text overlays, transparent navigation hit targets, existing panels, and localStorage key systemData.
 
-Install: upload the contents of system_work to the repository root. Keep the same GitHub Pages address. Export a JSON backup before updating.
+Profile artwork cleanup: removed leftover rasterized sample-text fragments beneath the player name, around the level line, and beneath the XP value. The horizontal separators and XP progress-bar outline are preserved.
+
+Before updating, export a JSON backup. Upload the contents of system_work to the repository root and keep the same GitHub Pages URL.
