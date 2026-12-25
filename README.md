@@ -18,4 +18,4 @@ Keep the same GitHub Pages URL and do not clear Safari website data.
 SYSTEM 4.26 mobile layout correction: fixes stats-screen column proportions, header/emblem spacing, prevents labels from wrapping, keeps the full-height character art aligned with the right-side panels, and uses title case for additional parameters. Existing data key remains systemData.
 
 
-SYSTEM 4.28 — Stats reference match. Restores the wider character column, keeps all five attribute labels on one line, adjusts the header/emblem and refines progress/info spacing for iPhone. Preserves `systemData` and existing navigation.
+SYSTEM 4.29 — Stats reference match. Restores the wider character column, keeps all five attribute labels on one line, adjusts the header/emblem and refines progress/info spacing for iPhone. Preserves `systemData` and existing navigation.
