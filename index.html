@@ -613,6 +613,21 @@ main{width:100%!important;max-width:430px!important;margin:0 auto!important;padd
   #dashboardRoot .ref-money{font-size:clamp(12px,3.9vw,16px)!important}
 }
 
+
+/* SYSTEM 4.23 — approved player overview screen */
+.profile-overview{display:none!important;border:0!important;background:#030308!important;box-shadow:none!important;padding:0!important;margin:0 auto 24px!important;width:100%!important;max-width:560px!important;overflow:hidden!important}
+.profile-overview.active{display:block!important}
+.profile-overview-stage{position:relative;width:100%;aspect-ratio:921/1650;overflow:hidden;background:#030308}
+.profile-overview-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+.profile-overview-stage .profile-hit{position:absolute;display:block;margin:0;padding:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0;min-height:0;z-index:5;clip-path:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.profile-overview-stage .profile-hit:focus-visible{outline:2px solid #e8c982!important;outline-offset:-3px;background:#d9b45b18!important}
+.profile-hit-back{left:3.1%;top:1.55%;width:23.2%;height:5.25%}
+.profile-hit-stats{left:53.4%;top:18.9%;width:45.7%;height:14.2%}
+.profile-hit-skills{left:53.4%;top:35.0%;width:45.7%;height:14.0%}
+.profile-hit-goals{left:53.4%;top:50.9%;width:45.7%;height:14.1%}
+.profile-hit-rank{left:53.4%;top:66.0%;width:45.7%;height:14.1%}
+@media(max-width:440px){.profile-overview{max-width:none!important;margin-left:-2px!important;margin-right:-2px!important;width:calc(100% + 4px)!important}.profile-overview-stage{aspect-ratio:921/1650}}
+
 </style></head><body><main>
 
 <section class="card dashboard" id="dashboardRoot" aria-label="Главный экран SYSTEM">
@@ -632,7 +647,7 @@ main{width:100%!important;max-width:430px!important;margin:0 auto!important;padd
     <span class="ref-dyn ref-stat ref-days" id="refDays">0</span>
 
     <!-- Transparent, accessible tap targets retain the existing panel navigation. -->
-    <button class="ref-hit ref-overview" type="button" data-tab="overview" aria-label="Обзор"></button>
+    <button class="ref-hit ref-overview" type="button" data-tab="profileOverview" aria-label="Обзор"></button>
     <button class="ref-hit ref-training" type="button" data-tab="training" aria-label="Тренировки"></button>
     <button class="ref-hit ref-missions" type="button" data-tab="missions" aria-label="Задания"></button>
     <button class="ref-hit ref-discipline" type="button" data-tab="discipline" aria-label="Дисциплина"></button>
@@ -647,7 +662,7 @@ main{width:100%!important;max-width:430px!important;margin:0 auto!important;padd
 <div class="heroHead"><div class="emblem" aria-label="Эмблема отряда Чёрные быки" title="Чёрные быки"><img src="black-bulls-emblem.png" alt="Эмблема отряда Чёрные быки"></div><div class="quote">«Я НИКОГДА<br>НЕ СДАМСЯ!»<small>— АСТА</small></div><div class="ver">SYSTEM 4.5.0</div></div>
 <hr class="sectionLine">
 <div class="heroStage">
-<div class="dashTitle"><h1>ПУТЬ ИГРОКА</h1><button class="overviewBtn" data-tab="overview"><span>ОБЗОР</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
+<div class="dashTitle"><h1>ПУТЬ ИГРОКА</h1><button class="overviewBtn" data-tab="profileOverview"><span>ОБЗОР</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
 <div class="heroArtClip" aria-hidden="true"><img class="heroArt" src="hero-art.webp" alt=""></div>
 <div class="playerHud"><div class="playerName" id="playerName">ВЛАД</div><div class="playerMeta" id="dashLevel">УРОВЕНЬ 01</div><div class="playerMeta" id="dashRank">РАНГ E · НОВИЧОК</div>
 <div class="small" style="color:var(--cyan);font-weight:800;margin-top:9px" id="dashXp">ОПЫТ 0 / 100 XP</div><div class="bar"><i id="xpbar" style="width:0%"></i></div></div>
@@ -673,6 +688,20 @@ main{width:100%!important;max-width:430px!important;margin:0 auto!important;padd
 
   </div>
 </section>
+<section id="profileOverview" class="panel profile-overview" aria-label="Обзор игрока">
+  <div class="profile-overview-stage">
+    <img src="profile-overview.webp" alt="Профиль игрока Влад: персонаж с фиолетовой аурой, статы, навыки, цели и ранг" draggable="false">
+    <button class="profile-hit profile-hit-back" type="button" data-tab="overview" aria-label="Назад на главный экран"></button>
+    <button class="profile-hit profile-hit-stats" type="button" data-tab="playerStats" aria-label="Статы игрока"></button>
+    <button class="profile-hit profile-hit-skills" type="button" data-tab="playerSkills" aria-label="Навыки игрока"></button>
+    <button class="profile-hit profile-hit-goals" type="button" data-tab="playerGoals" aria-label="Цели игрока"></button>
+    <button class="profile-hit profile-hit-rank" type="button" data-tab="playerRank" aria-label="Ранг игрока"></button>
+  </div>
+</section>
+<section id="playerStats" class="panel card"><h2>СТАТЫ</h2><p class="muted">Характеристики игрока.</p><div class="stats"><div class="stat"><b id="overviewStrength">1</b><span>СИЛА</span></div><div class="stat"><b id="overviewLevel">1</b><span>УРОВЕНЬ</span></div><div class="stat"><b id="overviewXp">0</b><span>ОПЫТ</span></div></div></section>
+<section id="playerSkills" class="panel card"><h2>НАВЫКИ</h2><p class="muted">Способности и умения игрока.</p><div class="noticeBox">Здесь будут отображаться навыки и их развитие.</div></section>
+<section id="playerGoals" class="panel card"><h2>ЦЕЛИ</h2><p class="muted">Личные цели и достижения.</p><div class="noticeBox">Здесь будут отображаться твои личные цели.</div></section>
+<section id="playerRank" class="panel card"><h2>РАНГ</h2><p class="muted">Путь к рангу S.</p><div class="stats"><div class="stat"><b id="overviewRank">E</b><span>ТЕКУЩИЙ РАНГ</span></div><div class="stat"><b id="overviewRankLevel">1</b><span>УРОВЕНЬ</span></div></div></section>
 <section id="discipline" class="panel card"><h2>ДИСЦИПЛИНА</h2><p class="muted">Раздел режима и привычек.</p><div class="noticeBox">Экран дисциплины будет добавлен следующим этапом. Здесь пока нет настроенных функций.</div></section>
 <section id="learning" class="panel card"><h2>ОБУЧЕНИЕ</h2><p class="muted">Развитие знаний и английского языка.</p><div class="noticeBox">Экран обучения будет добавлен следующим этапом. Здесь пока нет настроенных функций.</div></section>
 <section id="missions" class="panel active card"><h2>ЕЖЕДНЕВНЫЕ МИССИИ</h2><div id="missionList"></div><hr class="sectionLine"><h2>НЕДЕЛЬНЫЕ ЗАДАНИЯ</h2><div id="weeklyList"></div><p class="small">XP начисляется за выполнение и дисциплину, а не за финансовый результат.</p></section>
@@ -782,14 +811,14 @@ function updateReferenceHud(){
  put('refMoney',savings>0?savings.toLocaleString('ru-RU')+' ₽':'—');
  put('refDays',data.streak||0);
 }
-function render(){document.getElementById('playerName').textContent=data.name||'Влад';document.getElementById('rank').textContent='РАНГ '+rank();document.getElementById('level').textContent=`Уровень ${data.level} · ${data.xp} XP`;let n=data.level*100;document.getElementById('xpbar').style.width=Math.min(100,data.xp/n*100)+'%';document.getElementById('xpnext').textContent=`${data.xp} / ${n} XP до следующего уровня`;document.getElementById('dashLevel').textContent='УРОВЕНЬ '+String(data.level).padStart(2,'0');document.getElementById('dashRank').textContent='РАНГ '+rank()+' · '+({E:'НОВИЧОК',D:'УЧЕНИК',C:'РЫЦАРЬ',B:'ЭЛИТА',A:'МАГИСТР',S:'МАСТЕР'}[rank()]);document.getElementById('dashXp').innerHTML=`<span>ОПЫТ</span><span>${data.xp} / ${n} XP</span>`;document.getElementById('dashStrength').textContent=data.strength;document.getElementById('dashTasks').textContent=Object.values(data.missions||{}).filter(Boolean).length+(Object.values(data.weekly||{}).reduce((a,b)=>a+(Number(b)||0),0));const dashSavings=Number(data.finance?.savings)||0;document.getElementById('dashMoney').textContent=dashSavings>0?dashSavings.toLocaleString('ru-RU')+' ₽':'—';document.getElementById('dashDays').textContent=data.streak||0;updateReferenceHud();['strength','streak','sessions'].forEach(k=>document.getElementById(k).textContent=data[k]);document.getElementById('medStats').textContent=`Сеансов: ${data.sessions} · Всего минут: ${data.totalMeditation}`;['income','debt','savings'].forEach(k=>document.getElementById(k).textContent=(data.finance?.[k]??0).toLocaleString('ru-RU')+' ₽');renderFinance();renderInvestments();renderMissions();renderWeekly();renderHistory();renderTrades();renderTradeStats();renderAchievements()}
+function render(){document.getElementById('playerName').textContent=data.name||'Влад';document.getElementById('rank').textContent='РАНГ '+rank();document.getElementById('level').textContent=`Уровень ${data.level} · ${data.xp} XP`;let n=data.level*100;document.getElementById('xpbar').style.width=Math.min(100,data.xp/n*100)+'%';document.getElementById('xpnext').textContent=`${data.xp} / ${n} XP до следующего уровня`;document.getElementById('dashLevel').textContent='УРОВЕНЬ '+String(data.level).padStart(2,'0');document.getElementById('dashRank').textContent='РАНГ '+rank()+' · '+({E:'НОВИЧОК',D:'УЧЕНИК',C:'РЫЦАРЬ',B:'ЭЛИТА',A:'МАГИСТР',S:'МАСТЕР'}[rank()]);document.getElementById('dashXp').innerHTML=`<span>ОПЫТ</span><span>${data.xp} / ${n} XP</span>`;document.getElementById('dashStrength').textContent=data.strength;document.getElementById('dashTasks').textContent=Object.values(data.missions||{}).filter(Boolean).length+(Object.values(data.weekly||{}).reduce((a,b)=>a+(Number(b)||0),0));const dashSavings=Number(data.finance?.savings)||0;document.getElementById('dashMoney').textContent=dashSavings>0?dashSavings.toLocaleString('ru-RU')+' ₽':'—';document.getElementById('dashDays').textContent=data.streak||0;['overviewStrength','overviewLevel','overviewXp','overviewRank','overviewRankLevel'].forEach((id)=>{const el=document.getElementById(id);if(el){const vals={overviewStrength:data.strength,overviewLevel:data.level,overviewXp:data.xp,overviewRank:rank(),overviewRankLevel:data.level};el.textContent=vals[id]}});updateReferenceHud();['strength','streak','sessions'].forEach(k=>document.getElementById(k).textContent=data[k]);document.getElementById('medStats').textContent=`Сеансов: ${data.sessions} · Всего минут: ${data.totalMeditation}`;['income','debt','savings'].forEach(k=>document.getElementById(k).textContent=(data.finance?.[k]??0).toLocaleString('ru-RU')+' ₽');renderFinance();renderInvestments();renderMissions();renderWeekly();renderHistory();renderTrades();renderTradeStats();renderAchievements()}
 function renderMissions(){let today=dayKey();if(data.missionDate!==today){data.missionDate=today;data.missions={};persist()}document.getElementById('missionList').innerHTML=defs.map(([id,name,xp])=>`<div class="mission"><label><input type="checkbox" data-m="${id}" ${data.missions[id]?'checked':''}><span>${name}</span></label><span class="pill">+${xp} XP</span></div>`).join('');document.querySelectorAll('[data-m]').forEach(el=>el.onchange=()=>{let m=defs.find(x=>x[0]===el.dataset.m);if(el.checked&&!data.missions[el.dataset.m]){data.missions[el.dataset.m]=true;data.xp+=m[2];updateStreak();levelUp()}else if(!el.checked&&data.missions[el.dataset.m]){data.missions[el.dataset.m]=false;data.xp=Math.max(0,data.xp-m[2])}save()})}
 function renderWeekly(){let wk=weekKey();if(data.weeklyDate!==wk){data.weeklyDate=wk;data.weekly={};persist()}document.getElementById('weeklyList').innerHTML=weeklyDefs.map(([id,name,target,xp])=>{let count=Number(data.weekly[id])||0;return `<div class="mission"><span>${name}<br><span class="small">${Math.min(count,target)} / ${target}</span></span><span><button class="secondary" data-week="${id}" ${count>=target?'disabled':''}>+1</button> <span class="pill">+${xp} XP</span></span></div>`}).join('');document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>{let d=weeklyDefs.find(x=>x[0]===b.dataset.week);let before=Number(data.weekly[d[0]])||0;if(before<d[2]){data.weekly[d[0]]=before+1;if(before+1===d[2]){data.xp+=d[3];levelUp();document.getElementById('backupMsg').textContent='Недельное задание выполнено!'}updateStreak();save()}})}
 const exercises=[['Подтягивания прямым хватом','повт.'],['Подтягивания обратным хватом','повт.'],['Подтягивания широким хватом','повт.'],['Вис на турнике','сек.'],['Подъём коленей в висе','повт.']];
 function renderExercises(){document.getElementById('exercises').innerHTML=exercises.map((e,i)=>`<div class="exercise"><span>${e[0]} <span class="small">${e[1]}</span></span><input type="number" min="0" id="sets${i}" placeholder="Подходы"><input type="number" min="0" id="reps${i}" placeholder="${e[1]}"></div>`).join('')}
 function renderHistory(){let a=data.workouts||[];document.getElementById('history').innerHTML=a.length?a.slice(-8).reverse().map(w=>`<div class="historyItem"><span><b>${w.date}</b><br>${w.total} повторений/секунд</span><span class="pill">+25 XP</span></div>`).join(''):'Пока тренировок нет'}
-const panelNames={discipline:'ДИСЦИПЛИНА',learning:'ОБУЧЕНИЕ',missions:'ЗАДАНИЯ',trader:'ТРЕЙДИНГ',tradeai:'AI TRADING',training:'ТРЕНИРОВКИ',meditation:'МЕДИТАЦИЯ',finance:'ФИНАНСЫ',penalties:'ШТРАФЫ',achievements:'ДОСТИЖЕНИЯ'};
-document.querySelectorAll('.panel').forEach(panel=>{
+const panelNames={playerStats:'СТАТЫ',playerSkills:'НАВЫКИ',playerGoals:'ЦЕЛИ',playerRank:'РАНГ',discipline:'ДИСЦИПЛИНА',learning:'ОБУЧЕНИЕ',missions:'ЗАДАНИЯ',trader:'ТРЕЙДИНГ',tradeai:'AI TRADING',training:'ТРЕНИРОВКИ',meditation:'МЕДИТАЦИЯ',finance:'ФИНАНСЫ',penalties:'ШТРАФЫ',achievements:'ДОСТИЖЕНИЯ'};
+document.querySelectorAll('.panel:not(#profileOverview)').forEach(panel=>{
  const title=panelNames[panel.id]||'РАЗДЕЛ';
  panel.insertAdjacentHTML('afterbegin',`<div class="backBar"><button class="backBtn" type="button" data-tab="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M10 12h11"/></svg> НАЗАД</button><span class="backTitle">${title}</span></div>`);
  panel.classList.remove('active');
