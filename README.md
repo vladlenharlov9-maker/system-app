@@ -56,3 +56,6 @@ SYSTEM 4.35 — Rank screen and boss trials.
 - Adds optional automatic attacks for the currently selected boss, battle journal, and reward log.
 - Persists rank progress and boss state in the existing `systemData` record.
 - Pre-caches boss artwork in Service Worker cache `system-cache-4.35`.
+
+
+SYSTEM 4.37: Removed the BOSSES card from the Training hub. Boss trials remain available in the Rank section. The remaining five training categories are displayed with the final Meditation tile centered.
