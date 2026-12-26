@@ -27,3 +27,12 @@ SYSTEM 4.32 — Skills artwork and iPhone layout correction.
 - Keeps the existing `systemData` localStorage key and all prior sections.
 
 Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
+
+
+SYSTEM 4.33 — Exact approved skills illustrations.
+- Uses the five artwork crops directly from the approved full Skills reference image; no replacement icon set.
+- Fixes mobile branch title wrapping so long labels stay inside their own column.
+- Keeps the Skills panel full-width on narrow phone screens and pre-caches the five art files.
+- Preserves the existing `systemData` key and all prior sections.
+
+Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
