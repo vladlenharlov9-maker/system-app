@@ -19,3 +19,11 @@ SYSTEM 4.26 mobile layout correction: fixes stats-screen column proportions, hea
 
 
 SYSTEM 4.29 — Stats reference match. Restores the wider character column, keeps all five attribute labels on one line, adjusts the header/emblem and refines progress/info spacing for iPhone. Preserves `systemData` and existing navigation.
+
+SYSTEM 4.32 — Skills artwork and iPhone layout correction.
+- Replaces the five placeholder symbols with dedicated purple/gold illustrations for Strength, Endurance, Agility, Intellect and Discipline.
+- Expands the Skills screen to the available mobile viewport and prevents labels from breaking mid-word or overlapping.
+- Pre-caches all five new illustrations in the updated service worker.
+- Keeps the existing `systemData` localStorage key and all prior sections.
+
+Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
