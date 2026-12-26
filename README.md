@@ -36,3 +36,14 @@ SYSTEM 4.33 — Exact approved skills illustrations.
 - Preserves the existing `systemData` key and all prior sections.
 
 Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
+
+
+SYSTEM 4.34 — Goals screen and personal goal tracking.
+- Replaces the Goals placeholder in Player Overview with the approved Black Bulls black/gold/purple design and character artwork cropped directly from the accepted Goals mockup.
+- Adds personal goal creation with title, description, optional due date, and editable/reorderable checklist stages.
+- Calculates completion progress from checked stages and automatically archives a goal when all stages are completed.
+- Adds editing, deletion, restoring completed goals, and a completed-goals history.
+- Stores goals in the existing `systemData` localStorage object; existing data is retained.
+- Pre-caches the two Goals illustrations in Service Worker cache `system-cache-4.34`.
+
+Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
