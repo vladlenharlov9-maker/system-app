@@ -47,3 +47,12 @@ SYSTEM 4.34 — Goals screen and personal goal tracking.
 - Pre-caches the two Goals illustrations in Service Worker cache `system-cache-4.34`.
 
 Before updating, export a JSON backup from the app. Upload the contents of `system_work` to the repository root, replacing existing files. Keep the same GitHub Pages URL and do not clear Safari website data.
+
+
+SYSTEM 4.35 — Rank screen and boss trials.
+- Adds the Rank screen with weekly, monthly, and main boss cards.
+- Bosses require three attacks; weekly and monthly trials refresh on their calendar periods.
+- The main boss unlocks after both recurring trials are defeated; defeating it advances the stored rank.
+- Adds optional automatic attacks for the currently selected boss, battle journal, and reward log.
+- Persists rank progress and boss state in the existing `systemData` record.
+- Pre-caches boss artwork in Service Worker cache `system-cache-4.35`.
