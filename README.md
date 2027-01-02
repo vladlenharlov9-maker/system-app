@@ -1,16 +1,16 @@
-# SYSTEM 4.54 — Rank, Training, Discipline & Learning Update
+# SYSTEM 4.55 — Button & Navigation Hotfix
 
-## Changes
-- Rank trials are task-based; manual attack actions are removed. Weekly trials may be opened on Sundays; monthly trials on the last Sunday of each month. The main trial unlocks after both calendar trials are completed.
-- Rank promotion updates the dashboard and player overview. An active main trial is not discarded merely because a new weekly/monthly window begins.
-- Dumbbell, bodyweight, and pull-up sessions accept actual repetition/time inputs. Saving a completed group marks it as 100% for that date. Partial work can be saved before completion.
-- Pull-up session completion is stored in the daily training completion map and workout history.
-- Running completion marks the run as 100% and stores the session by date.
-- Weekly training schedule marks dumbbells/bodyweight complete only after all six muscle groups for that category are completed; pull-up, run and meditation are tracked per date.
-- Discipline routines and habits retain their definitions and display on their selected days.
-- Learning modules display completion checkmarks after their corresponding lesson/word/practice is completed.
-- Finance income/expense shortcuts open the budget plan editor.
-- A second one-time test-progress cleanup runs for installs migrating from SYSTEM 4.53 (`systemTestResetVersion` < 2); reusable user-defined routines, habits, goals, rules, planned budget values and current debt amount are retained.
+## Critical fixes
+- Fixed initial render crash caused by updating optional `debt` and `savings` summary elements that are not present in the dashboard DOM.
+- Removed a stale navigation call to the deleted manual boss-attack handler. Rank progression remains task-based; there are no manual attacks.
+- Bumped the PWA service-worker cache namespace to `system-cache-4.55` so devices fetch the corrected app files.
+
+## Preserved features
+- Sunday-only weekly challenge and last-Sunday monthly challenge.
+- Main boss unlock after both calendar challenges are completed.
+- Manual exercise input, progress saving, and 100% completion marks.
+- Running, schedule, discipline, learning, finances, tasks, penalties, achievements and trading modules from SYSTEM 4.54.
+- Existing `systemData` storage key and `systemTestResetVersion` marker are unchanged; this update does not reset progress again.
 
 ## Install
-Upload the archive contents to the repository root used by GitHub Pages. Export a JSON backup before replacing files. Keep the existing site URL and do not clear Safari website data.
+Export a JSON backup first. Upload all archive contents to the GitHub Pages repository root, replacing existing files. Keep the same site URL and do not clear Safari website data. After deployment, fully close and reopen the app.
