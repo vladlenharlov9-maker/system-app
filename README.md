@@ -1,36 +1,16 @@
-# SYSTEM 4.53 — FULL STABILITY & TRAINING UPDATE
+# SYSTEM 4.54 — Rank, Training, Discipline & Learning Update
 
-Основа: восстановленная полная сборка SYSTEM 4.50 с интеграцией собственных заданий, долга и достижений. Все пользовательские данные продолжают храниться под прежним ключом `systemData`; экспорт/импорт JSON сохранён.
+## Changes
+- Rank trials are task-based; manual attack actions are removed. Weekly trials may be opened on Sundays; monthly trials on the last Sunday of each month. The main trial unlocks after both calendar trials are completed.
+- Rank promotion updates the dashboard and player overview. An active main trial is not discarded merely because a new weekly/monthly window begins.
+- Dumbbell, bodyweight, and pull-up sessions accept actual repetition/time inputs. Saving a completed group marks it as 100% for that date. Partial work can be saved before completion.
+- Pull-up session completion is stored in the daily training completion map and workout history.
+- Running completion marks the run as 100% and stores the session by date.
+- Weekly training schedule marks dumbbells/bodyweight complete only after all six muscle groups for that category are completed; pull-up, run and meditation are tracked per date.
+- Discipline routines and habits retain their definitions and display on their selected days.
+- Learning modules display completion checkmarks after their corresponding lesson/word/practice is completed.
+- Finance income/expense shortcuts open the budget plan editor.
+- A second one-time test-progress cleanup runs for installs migrating from SYSTEM 4.53 (`systemTestResetVersion` < 2); reusable user-defined routines, habits, goals, rules, planned budget values and current debt amount are retained.
 
-## Исправления и обновления
-- Восстановлены и повторно связаны все разделы: гантели, бег, турник, упражнения с телом, медитация, задания, дисциплина, обучение, финансы, трейдинг, штрафы, цели, навыки, ранг и достижения.
-- Ошибка одного второстепенного рендера изолируется и не должна останавливать обновление остальных экранов.
-- Ранг в обзоре игрока обновляется сразу после победы над главным боссом и при импорте сохранения.
-- Еженедельное испытание босса обновляется каждое воскресенье.
-- Ежемесячное испытание обновляется в последнее воскресенье каждого месяца.
-- Главный босс открывается только после победы над обоими испытаниями текущего цикла; после победы над главным боссом новый ранг фиксируется, а повторная победа над главным боссом в том же цикле недоступна.
-- В упражнениях можно вручную вводить выполненные повторения или секунды. Значения сохраняются в `systemData` при вводе; промежуточный прогресс можно сохранить отдельно. Награда за тренировку начисляется только после выполнения условий полной группы.
-- Добавлено расписание тренировок: понедельник — гантели, турник, медитация; вторник — бег, медитация; среда — турник, упражнения с телом, медитация; четверг — медитация; пятница — турник, гантели, упражнения с телом, медитация; суббота и воскресенье — медитация. Кнопки расписания открывают нужный экран.
-- Бег сохраняет введённую дистанцию и время; активный секундомер восстанавливается после повторного открытия приложения. Дистанция вводится вручную, GPS не подключён.
-- Дисциплина, обучение и финансы обновляются при входе в соответствующий раздел.
-- Поля ввода имеют размер шрифта не менее 16 px, ширина страниц и карточек ограничена экраном телефона; это предотвращает автоматическое увеличение Safari при фокусе в поле ввода. Жест масштабирования страницы не блокируется.
-- Service Worker получил новый cache key `system-cache-4.53`, чтобы браузер получил свежие файлы.
-
-## Установка
-1. В приложении открой резервную копию и экспортируй JSON.
-2. Распакуй архив и загрузи его содержимое прямо в корень GitHub Pages-репозитория, заменив файлы предыдущей версии.
-3. Дождись публикации GitHub Pages.
-4. Полностью закрой SYSTEM на iPhone и открой заново. Не очищай данные Safari и не удаляй локальное хранилище.
-5. Проверь вручную экраны тренировок, ранг, бег, дисциплину, обучение и финансы.
-
-## Проверки
-- Проверка синтаксиса inline JavaScript и `learning.js`.
-- Тест начального рендера всех основных модулей в тестовой DOM-среде: без runtime-ошибок.
-- Проверка ручного ввода и сохранения повторений для гантелей, упражнений с телом и турника.
-- Проверка записи пробежки, начисления опыта и выносливости.
-- Проверка отметок дисциплины и сохранения.
-- Проверка погашения долга: уменьшение остатка, история и связанная операция бюджета.
-- Проверка календаря боссов на датах последнего воскресенья месяца, блокировки главного босса и обновления ранга.
-- Проверка ссылок расписания и наличия файлов предварительного кэширования.
-
-Примечание: полноценная визуальная проверка на реальном iPhone не выполнялась в этой среде.
+## Install
+Upload the archive contents to the repository root used by GitHub Pages. Export a JSON backup before replacing files. Keep the existing site URL and do not clear Safari website data.
